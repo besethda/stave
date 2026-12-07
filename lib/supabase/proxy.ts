@@ -28,8 +28,8 @@ export const updateSession = async (request:NextRequest) => {
     "/profile"
   ]
 
-  if(!user && protectedRoutes.includes(request.nextUrl.pathname)) {
-    return NextResponse.redirect(new URL(`/auth/signup`, request.url))
+  if(!user && protectedRoutes.some(e=> request.nextUrl.pathname.startsWith(e))) {
+    return NextResponse.redirect(new URL(`/signup`, request.url))
   }
   return supabaseResponse
 }

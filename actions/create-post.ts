@@ -12,16 +12,23 @@ const CreatePostAction = async (form: FormData, songId:number) => {
 
   const parsedData = PostSchema.safeParse({
     title: form.get("title"),
-    text: form.get("text"),
+    text: form.get("text")
   })
   
   if(!parsedData.success) return {message: "Check the post details"}
 
   const supabase = await createClient()
+  let filePath
+
+  const image = form.get("image")
+  if(image instanceof File && image.size > 0) {
+    filePath = `${user.id}/${crypto.randomUUID()}.${image.name.split(".").pop()}`
+    supabase.storage.from("stave-storage").upload(filePath, image)
+  }
 
   const { data, error } = await supabase
     .from("posts")
-    .insert({ ...parsedData.data, user_id: user.id, song:songId})
+    .insert({ ...parsedData.data, user_id: user.id, song:songId, image: filePath})
     .select("id")
     .single()
   

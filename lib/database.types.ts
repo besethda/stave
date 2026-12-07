@@ -10,27 +10,28 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
       chord_charts: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: number
           song: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           created_at?: string
           id?: number
           song: number
           user_id: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: number
           song?: number
@@ -61,6 +62,7 @@ export type Database = {
           text: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -98,6 +100,7 @@ export type Database = {
           post: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post: number
@@ -129,14 +132,17 @@ export type Database = {
         Row: {
           created_at: string
           id: number
+          image: string | null
           song: number
           text: string | null
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
+          image?: string | null
           song: number
           text?: string | null
           title: string
@@ -145,6 +151,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: number
+          image?: string | null
           song?: number
           text?: string | null
           title?: string
@@ -176,6 +183,7 @@ export type Database = {
           url: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -220,6 +228,7 @@ export type Database = {
           tempo: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           collaborators?: string[]
@@ -258,6 +267,7 @@ export type Database = {
           song: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: Json | null
           created_at?: string
@@ -300,6 +310,7 @@ export type Database = {
           name: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null

@@ -14,7 +14,7 @@ const ProfileSongs = async ({params}: {params: Promise<{profile: string}>}) => {
   .from("songs").select("*").eq("owner", profile.id)
 
   return (
-    <div className="h-full w-full flex justify-center max-w-7xl">
+    <div className="h-full w-screen flex flex-wrap justify-center max-w-7xl">
       {songs && songs.length && songs?.map((e, i)=> <SongListing key={i} songData={e} user={username}/>)}
     </div>
   )

@@ -29,12 +29,12 @@ const ProfileLayout = async ({children, params}:{children: ReactNode, params: Pr
         <ProfileDetails profile={profile}/>
       </div>}
       <div className="flex flex-col items-center grow overflow-scroll">
-        <div className="grid max-w-7xl h-65 grid-cols-4 w-full">
-          <div className="col-span-1 flex items-center justify-center" >
-          <div className="block rounded-[50%] bg-success h-7/10 aspect-square shadow-2xl" ></div>
+        <div className="grid max-w-7xl md:h-65 grid-cols-1 md:grid-cols-4 w-full">
+          <div className="md:col-span-1 flex items-center justify-center pt-4 md:pt-0" >
+          <div className="block rounded-[50%] bg-success h-32 md:h-7/10 aspect-square shadow-2xl" ></div>
           </div>
-          <div className="grid col-span-3 h-full pb-2 pt-10 px-4">
-            <div className="flex items-center justify-between h-fit">
+          <div className="grid md:col-span-3 h-full pb-2 pt-4 md:pt-10 px-4">
+            <div className="flex flex-col md:flex-row gap-2 md:items-center justify-between h-fit">
               <div className="flex flex-col">
                 {profile.name && <h2 className="text-3xl">{profile.name}</h2>}
                 <h4 className="opacity-65 text-md">@{profile?.username}</h4>
@@ -45,7 +45,7 @@ const ProfileLayout = async ({children, params}:{children: ReactNode, params: Pr
               </div>}
             </div>
             {profile.description && <p className="">{profile.description}</p>}
-            <div className="flex">
+            <div className="flex flex-wrap">
               <div className="flex flex-col py-2 pr-4">
                 <h5 className="">100</h5>
                 <p className="">Followers</p>
@@ -63,7 +63,7 @@ const ProfileLayout = async ({children, params}:{children: ReactNode, params: Pr
                 <p className="">Likes</p>
               </div>
             </div>
-            {profile.genres && profile.genres.length && <div className="flex items-center">
+            {profile.genres && profile.genres.length && <div className="flex flex-wrap items-center gap-y-2">
               <h3 className="mr-2">Genres:</h3>
               {profile.genres.map((e, i)=> <p key={i} className="border px-2 bg-error py-0.5 mr-2 rounded-2xl border-text3">{e}</p>)}
             </div>}

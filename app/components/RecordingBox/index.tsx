@@ -11,10 +11,9 @@ const RecordingBox = ({songId}:{songId:number}) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
 
   return (
-    <div className="flex flex-col max-w-140 w-full bg-secondary m-4 border border-border shadow-md rounded-xl p-2">
+    <div className="flex flex-col max-w-140 w-full bg-secondary my-4 md:m-4 border border-border shadow-md rounded-xl p-2">
       <div className="flex justify-between items-center pr-2">
         <div className="p-2">I wrote made this recording blahblahblah</div>
-        <CreatePost songId={songId}/>
       </div>
       <div className="flex">
         <div onClick={()=> setIsPlaying(!isPlaying)} className="rounded-[50%] p-1.5 border border-error bg-error">
